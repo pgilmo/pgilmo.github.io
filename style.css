@@ -1,0 +1,15 @@
+:root { color-scheme: light dark; --bg: #edf3ef; --ink: #17332a; --soft: #48645a; --card: #fff; --link: #1d5c45; }
+@media (prefers-color-scheme: dark) { :root { --bg: #10231c; --ink: #e9f3ee; --soft: #a9c4b8; --card: #1b332a; --link: #8fd6b2; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .5rem; }
+h2 { font-size: 1.25rem; margin: 2rem 0 .25rem; }
+p, ul, ol { margin: .5rem 0; }
+a { color: var(--link); }
+.soft { color: var(--soft); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 12px; }
+th, td { text-align: left; vertical-align: top; padding: .7rem .9rem; }
+tr + tr td { border-top: 1px solid var(--bg); }
+section + section { margin-top: 4rem; }
