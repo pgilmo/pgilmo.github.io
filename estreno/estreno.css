@@ -251,3 +251,9 @@ footer a{padding:.6rem 0}
 .quieto .sala.fin{padding-bottom:19rem}.quieto .sala.fin .mesa{width:min(19rem,70vw);bottom:3rem}
 /* Sin animaciones: la pared y el suelo de cada sala llegan a los dos bordes de la pantalla */
 .quieto .sala[data-a]::before{content:"";position:absolute;inset:0 -100vw;z-index:-1;background:linear-gradient(var(--pared) 0 58%,#fff 58% 59%,var(--zocalo) 59% 80%,var(--madera) 80% 81.2%,var(--suelo) 81.2%)}
+/* Sin animaciones: el texto de cada sala, siempre por encima de la cabeza del personaje */
+.quieto .rotulo{top:5rem}
+/* Móvil y tableta: la colina sube para que las dos filas del jardín pisen hierba */
+@media(max-width:820px){.campo>svg{height:98%}.campo:has(.bancal img:nth-child(9))>svg{height:104%}}
+/* Ventanas estrechas de ordenador: la escena de la portada se separa del formulario */
+@media(min-width:821px) and (max-width:1100px){.manana{--u:min(.9vw,1.9vh);--cx:71vw}}
