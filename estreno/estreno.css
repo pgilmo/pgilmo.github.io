@@ -3,10 +3,12 @@
 @font-face{font-family:Albert;src:url(albert-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Albert;src:url(albert-900.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{--tinta:#17342A;--papel:#fff;--hierba:#8FC3A0;--hierba-2:#B0D3B4;--pared:#BFE5F2;--zocalo:#9FD2E4;--suelo:#F4D9AE;--madera:#DDB982;--sol:#FFC94D;--rosa:#FF9DBA;--malva:#4B45A0;--noche:#22335F;
---c1:#FBE6D4;--c2:#FFDCC0;--foco:var(--malva);--lado:clamp(1.25rem,4vw,3.5rem);--sale:cubic-bezier(.16,1,.3,1)}
+--arriba:var(--pared);--pie:0px;--c1:#FBE6D4;--c2:#FFDCC0;--foco:var(--malva);--lado:clamp(1.25rem,4vw,3.5rem);--sale:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scrollbar-color:var(--hierba) #fff}
-body{margin:0;font:400 1.125rem/1.5 Albert,system-ui,sans-serif;color:var(--tinta);background:var(--c2);overflow-x:clip}
+/* --pie: lo que crece la pantalla del móvil cuando el navegador esconde su barra */
+@supports(height:100lvh){:root{--pie:calc(100lvh - 100svh)}}
+html{background:var(--arriba);-webkit-text-size-adjust:100%;scrollbar-color:var(--hierba) #fff}
+body{margin:0;font:400 1.125rem/1.5 Albert,system-ui,sans-serif;color:var(--tinta);overflow-x:clip}
 ::selection{background:var(--sol);color:var(--tinta)}
 h1,h2,h3,p{margin:0}
 h1,h2{font-weight:900;letter-spacing:-.04em;line-height:.98;text-wrap:balance}
@@ -114,8 +116,8 @@ input{caret-color:var(--malva)}
 
 /* 2. Oficina: entra como una ventana que se abre y luego avanza de lado */
 .pasillo{position:relative}
-.fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(var(--pared) 0 58%,#fff 58% 59%,var(--zocalo) 59% 80%,var(--madera) 80% 81.2%,var(--suelo) 81.2%)}
-.tren{display:flex;height:100%;width:max-content;will-change:transform}
+.fijo{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:linear-gradient(var(--pared) 0 58%,#fff 58% 59%,var(--zocalo) 59% 80%,var(--madera) 80% 81.2%,var(--suelo) 81.2%) 0 0/100% calc(100% - var(--pie)) no-repeat var(--suelo)}
+.tren{display:flex;height:calc(100% - var(--pie));width:max-content;will-change:transform}
 .sala{width:min(94vw,820px);height:100%;position:relative;flex:none}
 .sala.intro{width:min(94vw,900px);display:flex;align-items:center;padding:0 var(--lado) 18vh}
 .sala.fin{width:min(100vw,860px);display:grid;place-items:center;padding:0 var(--lado) 14vh;text-align:center}
@@ -135,7 +137,7 @@ input{caret-color:var(--malva)}
 .quien{position:absolute;left:9%;bottom:6.5%;width:min(44vh,66vw,24rem);z-index:2}
 .quien img{width:100%;transform-origin:50% 98%;will-change:transform;position:relative}
 .quien::before{content:"";position:absolute;left:18%;right:18%;bottom:-.8%;height:6%;border-radius:50%;background:var(--madera)}
-.hojas{position:absolute;right:-9%;bottom:-6%;height:42vh;z-index:4;will-change:transform}
+.hojas{position:absolute;right:-9%;bottom:calc(-6% - var(--pie));height:42vh;z-index:4;will-change:transform}
 
 /* 3. Los casos */
 .caso{background:var(--pared);padding:clamp(6rem,13vh,9rem) var(--lado) 0;position:relative}
@@ -234,7 +236,7 @@ footer a{padding:.6rem 0}
 @media(max-width:400px){.marca span{display:none}.marca{padding:0 .35rem}.lista .fila button{padding:0 1.1rem}}
 .quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important}
 .quieto .fijo{position:static;height:auto;background:var(--pared)}
-.quieto .tren{flex-wrap:wrap;width:auto;justify-content:center}
+.quieto .tren{height:auto;flex-wrap:wrap;width:auto;justify-content:center}
 .quieto .sala{height:42rem;background:linear-gradient(var(--pared) 0 58%,#fff 58% 59%,var(--zocalo) 59% 80%,var(--madera) 80% 81.2%,var(--suelo) 81.2%)}
 .quieto .intro,.quieto .fin{height:auto;padding:6rem var(--lado) 3rem;background:none;width:100%;justify-content:center}
 .quieto .nube,.quieto .hojas{display:none}

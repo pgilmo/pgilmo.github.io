@@ -229,12 +229,16 @@ const tono = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k))
 const tren = $('#tren'), pas = $('#pasillo'), fijo = $('.fijo'), salas = $$('.sala', tren), puestos = $$('.sala[data-a]').map((s) => ({ s, a: s.dataset.a, img: $('.quien img', s), pared: $('.pared', s), hojas: $('.hojas', s), cerca: false }));
 const palabras = $$('#tarde p').map((p) => ({ p, w: $$('span', p), y: 0 })), vuelta = $('#vuelta'), pasos = $$('#vuelta img'), llegan = $$('#llegan span'), capas = $$('[data-capa]'), nubes = $$('.nube'), solE = $('#sol'), luna = $('#luna'), estrellas = $('#estrellas'), reloj = $('#reloj'), hh = $('#hh'), mm = $('#mm');
 const RITMO = 0.72; // Cuánto hay que bajar por cada píxel que avanza la oficina.
-let hitos = [], W, H, viaje = 0, yPas = 0, yVuelta = 0, wVuelta = 0, anterior = '';
+const barraMovil = $('meta[name=theme-color]');
+// El navegador del móvil pinta la zona de la hora con este color: va con lo que hay arriba. La portada empieza en morado.
+let morado = raiz.classList.contains('mueve');
+if (morado) setTimeout(() => { morado = false; pinta(); }, 3150);
+let yJardin = 0, hitos = [], W, H, viaje = 0, yPas = 0, yVuelta = 0, wVuelta = 0, anterior = '';
 const arriba = (e) => { let y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
 function mide() {
   W = raiz.clientWidth; H = innerHeight;
-  if (!quieto) { viaje = Math.max(0, tren.scrollWidth - W); pas.style.height = Math.round(viaje * RITMO + H) + 'px'; }
-  yPas = arriba(pas); puestos.forEach((q) => { q.x = q.s.offsetLeft + q.s.offsetWidth / 2; });
+  if (!quieto) { viaje = Math.max(0, tren.scrollWidth - W); pas.style.height = Math.round(viaje * RITMO + fijo.offsetHeight) + 'px'; }
+  yPas = arriba(pas); yJardin = arriba($('#jardin')); puestos.forEach((q) => { q.x = q.s.offsetLeft + q.s.offsetWidth / 2; });
   hitos = $$('[data-hora]').map((s, i) => [arriba(s) - (i > 1 ? H * 0.4 : 0), +s.dataset.hora]);
   hitos.push([Math.max(arriba($('#preguntas')) - H, hitos.at(-1)[0] + 1), 23.5]);
   palabras.forEach((q) => { q.y = arriba(q.p); }); yVuelta = arriba(vuelta); wVuelta = vuelta.offsetWidth;
@@ -250,6 +254,8 @@ function pinta() {
     raiz.style.setProperty('--c1', tono(p[1], q[1], j)); raiz.style.setProperty('--c2', tono(p[2], q[2], j)); raiz.style.setProperty('--letra', h > 19.55 ? '#fff' : '#17342A');
     raiz.classList.toggle('de-noche', h > 21);
   }
+  const alto = y < yJardin ? (morado && y < H * 0.5 ? '#241F5E' : '#BFE5F2') : raiz.style.getPropertyValue('--c1');
+  if (alto !== barraMovil.content) { raiz.style.setProperty('--arriba', alto); barraMovil.content = alto; }
   // El sol cruza el cielo y la luna sale por donde él no está.
   const s = (h - 8) / 12.2, l = lim((h - 20) / 3), sx = W * (0.74 - 0.68 * s), sy = H * (0.62 - 0.5 * Math.sin(Math.PI * lim(s, 0, 1.2)) + 0.75 * lim((h - 17.9) / 1.6));
   solE.style.transform = `translate3d(${sx}px,${sy}px,0)`; solE.style.opacity = h > 21 ? 0 : 1;
