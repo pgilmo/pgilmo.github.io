@@ -2,7 +2,7 @@
 const API = 'https://lrxbqaihvwgefwacmaaw.supabase.co/rest/v1/rpc/', CLAVE = 'sb_publishable_UADap1WdZOPGiLBefjrjlQ_838duQLr';
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const raiz = document.documentElement, lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-// ?mover enseña las animaciones aunque el sistema las tenga quitadas: lo pone el botón «Activar animaciones».
+// ?mover enseña las animaciones aunque el sistema las tenga quitadas: solo para revisar la página.
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches && !/[?&]mover/.test(location.search);
 raiz.classList.toggle('quieto', quieto);
 const NOM = { max: 'Max', pincho: 'Pincho', sol: 'Sol', zas: 'Zas', bon: 'Bon', lola: 'Lola', trece: 'Trece' }, TODOS = Object.keys(NOM);
@@ -103,15 +103,6 @@ if (!quieto) setInterval(() => {
   if (document.hidden || scrollY > innerHeight || document.activeElement === correo || Date.now() - visita < 3500) return;
   gira(...PASEO[turno++ % PASEO.length]);
 }, 1500);
-
-/* Quien tiene las animaciones quitadas en su sistema ve la versión quieta y puede encenderlas (o volver a quitarlas) aquí */
-if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  const q = new URLSearchParams(location.search), b = document.createElement('a');
-  if (quieto) q.set('mover', '1'); else q.delete('mover');
-  if (DE !== 'directo') q.set('de', DE);
-  b.className = 'mover'; b.href = location.pathname + (q.size ? '?' + q : ''); b.textContent = quieto ? 'Activar animaciones' : 'Quitar animaciones';
-  $('.barra').after(b);
-}
 
 /* Botón «Avísame»: lleva al formulario que se esté viendo o abre el suyo */
 const panel = $('#panel'), ir = $('.ir');
