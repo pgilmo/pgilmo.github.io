@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Te han retado – Wizbloom</title>
+<link rel="icon" href="estreno/icono-64.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section lang="es">
+<h1>Te han retado en Wizbloom</h1>
+<p>Son diez preguntas sin reloj, las mismas para los dos. Tu código:</p>
+<h2 class="code">–</h2>
+<p><a class="open" href="wizbloom://duel">Abrir en la app</a></p>
+<p><a href="https://play.google.com/store/apps/details?id=com.wizbloom.app">Aún no tengo la app</a></p>
+<p class="soft">Si no se abre sola: Entrenar, Duelo, y escribe el código.</p>
+</section>
+<section lang="en">
+<h1>You’ve been challenged on Wizbloom</h1>
+<p>Ten questions, no timer, the same for both of you. Your code:</p>
+<h2 class="code">–</h2>
+<p><a class="open" href="wizbloom://duel">Open in the app</a></p>
+<p><a href="https://play.google.com/store/apps/details?id=com.wizbloom.app">I don’t have the app yet</a></p>
+<p class="soft">If it doesn’t open: Train, Duel, and type the code.</p>
+</section>
+</main>
+<script>
+const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 6);
+if (code) {
+  document.querySelectorAll('.code').forEach((e) => { e.textContent = code; });
+  document.querySelectorAll('.open').forEach((e) => { e.href = 'wizbloom://duel?code=' + code; });
+}
+</script>
+</body>
+</html>

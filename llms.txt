@@ -1,0 +1,45 @@
+# Wizbloom
+
+> Wizbloom es la app de entrenamiento mental con 41 ejercicios de memoria, atención y lógica, y un test de CI con el resultado gratis. Apúntate y te avisamos.
+
+Estado: en pruebas. Saldrá en Google Play (Android), sin fecha cerrada. Idiomas de la app: español e inglés.
+
+## Preguntas frecuentes
+
+### ¿Qué es Wizbloom?
+
+Wizbloom es una app de entrenamiento mental para Android. Tiene 41 ejercicios cortos de memoria, atención, velocidad, razonamiento, visión espacial, lenguaje y cálculo, un reto diario y un test de CI con el resultado gratis. Cada área la lleva un personaje.
+
+### ¿Cuándo sale?
+
+Wizbloom está en pruebas y saldrá pronto en Google Play. Aún no hay fecha cerrada: si dejas tu correo, te escribimos cuando se pueda descargar.
+
+### ¿Es gratis?
+
+Sí, se puede usar gratis y sin crear una cuenta. Cada día tienes un ejercicio de cada área, sin límite de partidas, y el reto diario. La versión gratis lleva anuncios. Hay una suscripción opcional, Wizbloom Premium, que los quita y abre los 41 ejercicios.
+
+### ¿Hay que pagar para ver el resultado del test de CI?
+
+No. Al terminar las 30 preguntas ves tu CI estimado y su rango sin pagar y sin registrarte. Es una estimación orientativa, no un diagnóstico ni una prueba clínica.
+
+### ¿Entrenar con Wizbloom sube el CI?
+
+No te lo podemos prometer. No hay pruebas sólidas de que estos ejercicios suban el CI general. Lo que mejora con claridad es aquello que practicas, y eso es lo que verás en tu progreso.
+
+### ¿Cuánto tiempo hay que dedicarle?
+
+Unos minutos al día. Los ejercicios son partidas cortas y puedes parar cuando quieras.
+
+### ¿Habrá versión para iPhone?
+
+Primero sale en Android. Para iPhone todavía no hay fecha.
+
+### ¿Qué haréis con mi correo?
+
+Avisarte del estreno y nada más. No lo vendemos ni lo usamos para publicidad. Ese correo lleva un enlace para borrarte, y también puedes pedirlo antes en wizbloom.app@gmail.com.
+
+## Páginas
+
+- [Inicio y lista de estreno](https://wizbloom.com/)
+- [Privacidad](https://wizbloom.com/privacidad.html)
+- [Condiciones](https://wizbloom.com/condiciones.html)
