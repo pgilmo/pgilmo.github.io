@@ -237,9 +237,18 @@ footer a{padding:.6rem 0}
 .quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important}
 .quieto .fijo{position:static;height:auto;background:var(--pared)}
 .quieto .tren{height:auto;flex-wrap:wrap;width:auto;justify-content:center}
-.quieto .sala{height:42rem;background:linear-gradient(var(--pared) 0 58%,#fff 58% 59%,var(--zocalo) 59% 80%,var(--madera) 80% 81.2%,var(--suelo) 81.2%)}
+.quieto .sala{width:100%;height:42rem;background:linear-gradient(var(--pared) 0 58%,#fff 58% 59%,var(--zocalo) 59% 80%,var(--madera) 80% 81.2%,var(--suelo) 81.2%)}
 .quieto .intro,.quieto .fin{height:auto;padding:6rem var(--lado) 3rem;background:none;width:100%;justify-content:center}
 .quieto .nube,.quieto .hojas{display:none}
 .quieto .vuelta{width:auto;justify-content:center;flex-wrap:wrap}
 .quieto .quien{width:min(19rem,62vw)}
+/* Sin movimiento, en ordenador: cada sala ocupa todo el ancho y el personaje queda bajo su lámpara. */
+@media(min-width:821px){.bancal img{width:16.6%}}
+@media(min-width:821px){.quieto .sala[data-a]{height:36rem}
+.quieto .rotulo{left:max(var(--lado),calc(50% - 33rem));top:7rem}.quieto .pared{right:max(var(--lado),calc(50% - 31rem));top:4.5rem;width:13rem}
+.quieto .mesa{right:max(var(--lado),calc(50% - 34rem));width:19rem}.quieto .quien{left:50%;margin-left:-9.5rem;width:19rem}
+.quieto .lampara{height:3.5rem}.quieto .lampara::after{height:24rem}}
+.quieto .sala.fin{padding-bottom:20rem}.quieto .sala.fin .mesa{width:19rem;bottom:3rem}
+.mover{position:fixed;left:var(--lado);bottom:max(1rem,env(safe-area-inset-bottom));z-index:30;background:#fff;color:var(--tinta);border:2px solid var(--tinta);border-radius:9rem;padding:.7rem 1.2rem;font-weight:800;font-size:1rem;text-decoration:none}
+.mover:hover{background:#FFF3A8}
 @media(max-height:740px){.tablero svg{display:none}}
