@@ -229,7 +229,7 @@ $('#estrellas').innerHTML = Array.from({ length: 70 }, (_, i) => `<circle cx="${
 const CIELO = [[9, 'FBE6D4', 'FFDCC0'], [11, 'BFE5F2', 'DDF1F5'], [16.5, 'BFE5F2', 'FFEBCB'], [18.8, 'FFB08F', 'FFDDA8'], [20, '745A9C', 'B8698F'], [21.6, '23255C', '4B4A94'], [24, '171A48', '2F3478']].map(([h, a, b]) => [h, ...[a, b].map((c) => [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16)))]);
 const tono = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k))})`;
 const tren = $('#tren'), pas = $('#pasillo'), fijo = $('.fijo'), salas = $$('.sala', tren), puestos = $$('.sala[data-a]').map((s) => ({ s, a: s.dataset.a, img: $('.quien img', s), pared: $('.pared', s), hojas: $('.hojas', s), cerca: false }));
-const palabras = $$('#tarde p').map((p) => ({ p, w: $$('span', p), y: 0 })), vuelta = $('#vuelta'), pasos = $$('#vuelta img'), llegan = $$('#llegan span'), capas = $$('[data-capa]'), nubes = $$('.nube'), solE = $('#sol'), luna = $('#luna'), estrellas = $('#estrellas'), reloj = $('#reloj'), hh = $('#hh'), mm = $('#mm');
+const palabras = $$('#tarde p').map((p) => ({ p, w: $$('span', p), y: 0 })), vuelta = $('#vuelta'), pasos = $$('#vuelta img'), llegan = $$('#llegan span'), capas = $$('[data-capa]'), nubes = $$('.nube'), solE = $('#sol'), luna = $('#luna'), estrellas = $('#estrellas');
 const RITMO = 0.72; // Cuánto hay que bajar por cada píxel que avanza la oficina.
 const barraMovil = $('meta[name=theme-color]');
 // El navegador del móvil pinta la zona de la hora con este color: va con lo que hay arriba. La portada empieza en morado.
@@ -250,8 +250,7 @@ const tramo = (l, x) => { let i = 0; while (i < l.length - 2 && x > l[i + 1][0])
 function pinta() {
   const y = scrollY, [a, b, k] = tramo(hitos, y), h = a[1] + (b[1] - a[1]) * k, m = Math.round(h * 12) * 5, hora = String((m / 60) | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   if (hora !== anterior) {
-    anterior = hora; reloj.textContent = hora;
-    hh.setAttribute('transform', `rotate(${h * 30} 20 20)`); mm.setAttribute('transform', `rotate(${(m % 60) * 6} 20 20)`);
+    anterior = hora;
     const [p, q, j] = tramo(CIELO, h);
     raiz.style.setProperty('--c1', tono(p[1], q[1], j)); raiz.style.setProperty('--c2', tono(p[2], q[2], j)); raiz.style.setProperty('--letra', h > 19.55 ? '#fff' : '#17342A');
     raiz.classList.toggle('de-noche', h > 21);
