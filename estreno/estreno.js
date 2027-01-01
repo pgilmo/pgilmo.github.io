@@ -21,8 +21,10 @@ const EN_CASA = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
 // En local, ?prueba enseña el alta sin enviar nada.
 const llama = (f, datos) => EN_CASA && /[?&]prueba/.test(location.search) ? Promise.resolve({ ok: true }) : fetch(API + f, { method: 'POST', keepalive: true, headers: { apikey: CLAVE, 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
 // Suma uno al recuento del día. No envía nada que identifique a nadie.
+// Con ?yo en la dirección no se cuenta: es para mirar la web sin falsear las cifras.
+const YO = /[?&]yo(&|=|$)/.test(location.search);
 const dados = new Set();
-const paso = (p) => { if (dados.has(p) || EN_CASA || navigator.globalPrivacyControl) return; dados.add(p); llama('web_step', { p_step: p, p_from: DE }).catch(() => {}); };
+const paso = (p) => { if (dados.has(p) || EN_CASA || YO || navigator.globalPrivacyControl) return; dados.add(p); llama('web_step', { p_step: p, p_from: DE }).catch(() => {}); };
 paso('visita');
 
 /* ── Correo ── */
